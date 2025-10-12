@@ -1,43 +1,33 @@
-'use client'
+import prisma from "@/lib/db";
+import { Post } from "@/components";
 
-import { addVotes } from '@/app/actions/addVotes'
-import { useEffect, useState } from 'react'
+export default async function Posts() {
+  const { data, info } = await prisma.post
+    .findMany({
+      take: 20,
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
+    .withAccelerateInfo();
 
-interface PostProps {
-  id: number
-  itemNo: number
-  title: string
-  url: string
-  votes: number
-}
-
-export const Post = ({ itemNo, title, url, votes, id }: PostProps) => {
-  useEffect(() => {}, [votes])
-
-  const [vote, controlVote] = useState<number>(votes)
-
-  const increaseVotes = async () => {
-    try {
-      await addVotes(id)
-      controlVote((prev) => prev + 1)
-    } catch (error) {
-      console.log(error)
-    }
-  }
+  console.log({ info });
 
   return (
-    <div className="w-full flex flex-col">
-      <p className="text-black">
-        {`${itemNo}. `}
-        <button className="text-slate-400" onClick={increaseVotes}>
-          ▲
-        </button>{' '}
-        {title}{' '}
-        <span className="text-sm text-slate-600 hover:underline">
-          <a href={url} target="_blank">{`(${url})`}</a>
-        </span>
-      </p>
-      <p className="text-slate-600 text-sm pl-10">{vote} points</p>
-    </div>
-  )
+    <>
+      <ul className="space-y-10 max-w-2xl w-full py-5 my-4">
+        {data.map((post, itemNo) => (
+          <li key={post.id}>
+            <Post
+              id={post.id}
+              itemNo={itemNo + 1}
+              title={post.title}
+              votes={post.vote}
+              url={post.url}
+            />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
