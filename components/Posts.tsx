@@ -2,17 +2,12 @@ import prisma from "@/lib/db";
 import { Post } from "@/components";
 
 export default async function Posts() {
-  const { data, info } = await prisma.post
-    .findMany({
-      take: 20,
-      orderBy: {
-        createdAt: "desc",
-      },
-    })
-    .withAccelerateInfo();
-
-  console.log({ info });
-
+  const data = await prisma.post.findMany({
+    take: 20,
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
   return (
     <>
       <ul className="space-y-10 max-w-2xl w-full py-5 my-4">
