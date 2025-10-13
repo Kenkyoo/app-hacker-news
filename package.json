@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node --max_old_space_size=4096 node_modules/.bin/next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
+  "engines": {
+  "node": "20.x"
+},
   "dependencies": {
     "@clerk/nextjs": "^6.33.3",
     "@preline/theme-switch": "^3.2.3",
