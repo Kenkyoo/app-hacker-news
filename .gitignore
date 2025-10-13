@@ -40,5 +40,5 @@ prisma/migrations
 
 # clerk configuration (can include secrets)
 /.clerk/
-
+/prisma/seed.ts
 demo.gif
