@@ -8,9 +8,6 @@
     "start": "next start",
     "lint": "next lint"
   },
-  "engines": {
-  "node": "20.x"
-},
   "dependencies": {
     "@clerk/nextjs": "^6.33.3",
     "@preline/theme-switch": "^3.2.3",
@@ -35,5 +32,5 @@
     "ts-node": "^10.9.2",
     "tsx": "4.20.6",
     "typescript": "^5.8.2"
-  },
+  }
 }
