@@ -1,89 +1,83 @@
-# Prisma Accelerate Hacker News Clone
+# 🚀 App Hacker News
 
-This project showcases how to use Prisma ORM with Prisma Accelerate, leveraging caching and on-demand cache invalidation, in a Next.js application to build a minimal Hacker News clone.
+**Live demo:** [apphackernews.netlify.app](https://apphackernews.netlify.app/)
+**Repositorio:** [github.com/Kenkyoo/app-hacker-news](https://github.com/Kenkyoo/app-hacker-news)
 
-This app retrieves and caches the [top 20 latest posts](/app/page.tsx#L8) with a long Time-to-Live ([TTL](https://www.prisma.io/docs/accelerate/caching#time-to-live-ttl)). The cache is invalidated on-demand whenever a post is [upvoted](/app/actions/addVotes.ts) or a [new post is added](/app/submit/actions/addPost.ts).
+---
 
-![GIF of interaction](demo.gif)
+## 🧠 Descripción
 
-## Prerequisites
+Un clon simplificado de **Hacker News** desarrollado con **Next.js 15**, **Prisma Accelerate** y **TailwindCSS + Preline**.
+El proyecto fue diseñado como una práctica para trabajar con bases de datos, autenticación y diseño responsive moderno.
 
-To successfully run the project, you will need the following:
+---
 
-- The **connection string** of a PostgreSQL database
-- Your **Accelerate connection string** (containing your **Accelerate API key**) which you can get by enabling Accelerate in a project in your [Prisma Data Platform](https://pris.ly/pdp) account (learn more in the [docs](https://www.prisma.io/docs/platform/concepts/environments#api-keys))
+## 🧩 Tecnologías principales
 
-## Getting started
+* ⚡ **Next.js 15** (con Turbopack)
+* 🎨 **TailwindCSS** + **Preline UI**
+* 🗄️ **Prisma ORM** + **Accelerate Extension**
+* 🔐 **Clerk Auth**
+* 🌓 **Next Themes** (modo oscuro / claro)
+* ☁️ **Deploy:** Netlify
 
-### 1. Clone the repository
+---
 
-Clone the repository, navigate into it and install dependencies:
+## ⚙️ Instalación local
 
-```
-git clone git@github.com:prisma/prisma-examples.git --depth=1
-cd prisma-examples/accelerate/accelerate-hacker-news
-npm install
-```
+1. Cloná el repositorio:
 
-### 2. Configure environment variables
+   ```bash
+   git clone https://github.com/Kenkyoo/app-hacker-news.git
+   cd app-hacker-news
+   ```
 
-Create a `.env` in the root of the project directory:
+2. Instalá las dependencias:
 
-```bash
-cp .env.example .env
-```
+   ```bash
+   npm install
+   ```
 
-Now, open the `.env` file and set the `DATABASE_URL` and `DIRECT_URL` environment variables with the values of your connection string and your Accelerate connection string:
+3. Configurá las variables de entorno en un archivo `.env`:
 
-```bash
-# .env
+   ```bash
+   DATABASE_URL="tu_url_de_postgres"
+   DIRECT_URL="tu_direct_url"
+   CLERK_SECRET_KEY="tu_clave_secreta"
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="tu_clave_publica"
+   ```
 
-# Accelerate connection string (used for queries by Prisma Client)
-DATABASE_URL="__YOUR_ACCELERATE_CONNECTION_STRING__"
+4. Generá el cliente de Prisma:
 
-# Database connection string (used for migrations by Prisma Migrate)
-DIRECT_URL="__YOUR_DATABASE_CONNECTION_STRING__"
-```
+   ```bash
+   npx prisma generate
+   ```
 
-Note that `__YOUR_DATABASE_CONNECTION_STRING__` and `__YOUR_ACCELERATE_CONNECTION_STRING__` are placeholder values that you need to replace with the values of your database and Accelerate connection strings. Notice that the Accelerate connection string has the following structure: `prisma://accelerate.prisma-data.net/?api_key=__YOUR_ACCELERATE_API_KEY__`.
+5. Ejecutá el servidor de desarrollo:
 
-### 3. Run a migration to create the `Post` table
+   ```bash
+   npm run dev
+   ```
 
-The Prisma schema file contains a single `Post` model. You can map this model to the database and create the corresponding `Post` table using the following command:
+---
 
-```
-npx prisma migrate dev --name init
-```
+## 🧰 Scripts disponibles
 
-### 4. Generate Prisma Client for Accelerate
+| Comando         | Descripción                                   |
+| --------------- | --------------------------------------------- |
+| `npm run dev`   | Inicia el servidor en modo desarrollo         |
+| `npm run build` | Genera la build de producción (usa Turbopack) |
+| `npm run start` | Inicia el servidor en modo producción         |
+| `npm run lint`  | Ejecuta ESLint para revisar el código         |
 
-When using Accelerate, Prisma Client doesn't need a query engine. That's why you should generate it as follows:
+---
 
-```
-npx prisma generate --no-engine
-```
+## 🧑‍💻 Autor
 
-### 5. Start the app
+Desarrollado por **Franco** — [@Kenkyoo](https://github.com/Kenkyoo) 🧩
 
-You can run the app with the following command:
+---
 
-```
-npm run dev
-```
+## 📜 Licencia
 
-You should now be able to:
-
-- See the most recent post at http://localhost:3000 and upvote it by clicking the ▲ button.
-- Submit a new post by navigating to http://localhost:3000/submit.
-
-When you make changes, it might take a few seconds to invalidate the cache and display the latest changes.
-
-## Resources
-
-- [Accelerate Speed Test](https://accelerate-speed-test.vercel.app/)
-- [Accelerate documentation](https://www.prisma.io/docs/accelerate)
-- Check out the [Prisma docs](https://www.prisma.io/docs)
-- [Join our community on Discord](https://pris.ly/discord?utm_source=github&utm_medium=prisma_examples&utm_content=next_steps_section) to share feedback and interact with other users.
-- [Subscribe to our YouTube channel](https://pris.ly/youtube?utm_source=github&utm_medium=prisma_examples&utm_content=next_steps_section) for live demos and video tutorials.
-- [Follow us on X](https://pris.ly/x?utm_source=github&utm_medium=prisma_examples&utm_content=next_steps_section) for the latest updates.
-- Report issues or ask [questions on GitHub](https://pris.ly/github?utm_source=github&utm_medium=prisma_examples&utm_content=next_steps_section).
+Este proyecto es de uso libre con fines educativos y personales.
